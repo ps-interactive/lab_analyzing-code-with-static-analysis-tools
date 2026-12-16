@@ -3,10 +3,9 @@ pipeline {
 
     stages {
         stage('Build') {
-            steps {
-                sh 'javac -Xlint:all Program.java > build.log 2>&1 || true'
-                sh 'cat build.log'
-            }
+           steps {
+            sh 'javac -Xlint:all Program.java 2>&1 | tee build.log'
+            sh 'cat build.log'
         }
     }
 
