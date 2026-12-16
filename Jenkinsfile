@@ -4,8 +4,13 @@ pipeline {
     stages {
         stage('Build') {
             steps {
+                // Compile and capture both stdout and stderr into build.log
                 sh '''
-                    javac -Xlint:all -Xlint:-path Program.java 2>&1 | tee build.log
+                    set +e
+                    javac -Xlint:all -Xlint:-path Program.java > build.log 2>&1
+                    echo "javac exit code: $?"
+                    cat build.log
+                    exit 0
                 '''
             }
         }
@@ -13,6 +18,7 @@ pipeline {
 
     post {
         always {
+            // Collect compiler warnings with warnings-ng
             recordIssues(
                 enabledForFailure: true,
                 tools: [java(pattern: 'build.log')]
