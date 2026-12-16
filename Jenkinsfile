@@ -6,10 +6,12 @@ pipeline {
             steps {
                 sh '''
                     set +e
-                    javac -Xlint:all -Xlint:-path Program.java > build.log 2>&1 || true
+                    javac -Xlint:all -Xlint:-path Program.java >build.log 2>&1 || true
                     echo "----- build.log contents -----"
                     cat build.log || true
                     echo "----- end build.log -----"
+                    # also copy to console in case file is empty
+                    javac -Xlint:all -Xlint:-path Program.java || true
                     exit 0
                 '''
             }

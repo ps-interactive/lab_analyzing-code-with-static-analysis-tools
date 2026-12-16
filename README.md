@@ -1,1 +1,3 @@
-# lab_analyzing-code-with-static-analysis-tools
+# Analyzing code with static analysis tools
+
+This is the official repository for the Pluralsight lab, "Analyzing code with static analysis tools".
