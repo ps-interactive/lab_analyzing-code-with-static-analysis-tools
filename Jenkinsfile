@@ -4,8 +4,13 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                // Compile and capture warnings to a log file
-                sh 'javac -Xlint:all -Xlint:-path Program.java > build.log 2>&1 || true'
+                script {
+                    def proc = "javac -Xlint:all -Xlint:-path Program.java".execute()
+                    proc.waitFor()
+                    def output = proc.err.text + proc.in.text
+                    writeFile file: 'build.log', text: output
+                    echo output
+                }
             }
         }
     }
