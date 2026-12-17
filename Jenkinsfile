@@ -10,15 +10,21 @@ pipeline {
 
         stage('Static Analysis') {
             steps {
+                // SpotBugs needs .class files, so compile first
+                sh 'javac Program.java || true'
+
+                // Run SpotBugs with the FindSecBugs plugin
                 sh '''
-                    pmd check -d Program.java \
-                    -R category/java/bestpractices.xml,category/java/security.xml \
-                    -f xml \
-                    -r pmd-report.xml || true
-                    cat pmd-report.xml || true
+                    spotbugs -textui \
+                      -pluginList /opt/spotbugs-4.8.6/plugin/findsecbugs-plugin-1.14.0.jar \
+                      -xml:withMessages \
+                      -output spotbugs.xml \
+                      . || true
+                    cat spotbugs.xml || true
                 '''
+
                 recordIssues(
-                    tools: [pmdParser(pattern: 'pmd-report.xml')]
+                    tools: [spotBugs(pattern: 'spotbugs.xml')]
                 )
             }
         }
