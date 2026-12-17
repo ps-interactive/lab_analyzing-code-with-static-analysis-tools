@@ -10,12 +10,15 @@ pipeline {
 
         stage('Static Analysis') {
             steps {
-                // PMD examines source only — no compilation
-                sh 'pmd check -d Program.java -R category/java/bestpractices.xml,category/java/security.xml -f text -r pmd-report.txt || true'
-                sh 'cat pmd-report.txt || true'
-
+                sh '''
+                    pmd check -d Program.java \
+                    -R category/java/bestpractices.xml,category/java/security.xml \
+                    -f xml \
+                    -r pmd-report.xml || true
+                    cat pmd-report.xml || true
+                '''
                 recordIssues(
-                    tools: [pmdParser(pattern: 'pmd-report.txt')]
+                    tools: [pmdParser(pattern: 'pmd-report.xml')]
                 )
             }
         }
