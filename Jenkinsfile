@@ -4,6 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
+                deleteDir()          // wipes the entire workspace
                 checkout scm
             }
         }
