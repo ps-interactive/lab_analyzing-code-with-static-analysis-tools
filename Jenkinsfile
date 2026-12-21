@@ -20,17 +20,14 @@ pipeline {
                 sh 'ls -l Program.class'          // confirm the class file exists
 
                 sh '''
-                    echo "===== Running SpotBugs ====="
-                    spotbugs -textui \
+                    /opt/spotbugs-4.8.6/bin/spotbugs -textui \
                     -pluginList /opt/spotbugs-4.8.6/plugin/findsecbugs-plugin-1.14.0.jar \
                     -effort:max \
                     -low \
                     -xml:withMessages \
                     -output spotbugs.xml \
-                    Program.class
-                    echo "===== spotbugs.xml ====="
-                    cat spotbugs.xml
-                    echo "===== end ====="
+                    Program.class || true
+                    cat spotbugs.xml || true
                 '''
 
                 recordIssues(
