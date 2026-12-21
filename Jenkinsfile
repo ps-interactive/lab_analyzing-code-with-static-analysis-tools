@@ -15,17 +15,22 @@ pipeline {
         }
         stage('Static Analysis') {
             steps {
-                sh 'rm -f Program.class'          // optional but recommended
-                sh 'javac Program.java || true'
+                sh 'rm -f Program.class'
+                sh 'javac Program.java'
+                sh 'ls -l Program.class'          // confirm the class file exists
 
                 sh '''
+                    echo "===== Running SpotBugs ====="
                     spotbugs -textui \
                     -pluginList /opt/spotbugs-4.8.6/plugin/findsecbugs-plugin-1.14.0.jar \
                     -effort:max \
                     -low \
                     -xml:withMessages \
                     -output spotbugs.xml \
-                    Program.class || true
+                    Program.class
+                    echo "===== spotbugs.xml ====="
+                    cat spotbugs.xml
+                    echo "===== end ====="
                 '''
 
                 recordIssues(
