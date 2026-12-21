@@ -12,9 +12,6 @@ public class Program {
         String dbUser = System.getenv("DB_USER");
         String dbPass = System.getenv("DB_PASS");
 
-        // Low-priority: unused variable
-        String unusedDebugFlag = "enabled";
-
         try (Connection conn = DriverManager.getConnection(url, dbUser, dbPass);
              Statement st = conn.createStatement()) {
 
@@ -30,6 +27,8 @@ public class Program {
                     }
                 }
             }
+        } catch (Exception e) {
+            // Low-priority: empty catch block that swallows errors
         }
     }
 }
