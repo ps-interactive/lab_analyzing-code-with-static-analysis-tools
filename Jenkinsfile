@@ -20,7 +20,9 @@ pipeline {
                     -xml:withMessages \
                     -output spotbugs.xml \
                     . || true
-                    cat spotbugs.xml || true
+                    echo "===== spotbugs.xml ====="
+                    cat spotbugs.xml
+                    echo "===== end ====="
                 '''
 
                 recordIssues(
