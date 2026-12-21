@@ -10,6 +10,7 @@ pipeline {
 
         stage('Static Analysis') {
             steps {
+                sh 'rm -f Program.class'
                 sh 'javac Program.java || true'
 
                 sh '''
