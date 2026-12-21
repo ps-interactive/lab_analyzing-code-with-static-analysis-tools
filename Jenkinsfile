@@ -7,7 +7,11 @@ pipeline {
                 checkout scm
             }
         }
-
+        stage('Build') {
+            steps {
+                sh 'javac -Xlint:all Program.java || true'
+            }
+        }
         stage('Static Analysis') {
             steps {
                 sh 'rm -f Program.class'
@@ -21,20 +25,12 @@ pipeline {
                     -xml:withMessages \
                     -output spotbugs.xml \
                     . || true
-                    echo "===== spotbugs.xml ====="
-                    cat spotbugs.xml
-                    echo "===== end ====="
                 '''
 
                 recordIssues(
                     tools: [spotBugs(pattern: 'spotbugs.xml')], 
                     filters: [excludeType('SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE')]
                 )
-            }
-        }
-        stage('Build') {
-            steps {
-                sh 'javac -Xlint:all Program.java || true'
             }
         }
     }
