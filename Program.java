@@ -27,8 +27,12 @@ public class Program {
                     }
                 }
             }
-        } catch (Exception e) {
-            // Low-priority: empty catch block that swallows errors
+        }
+
+        // Low-priority unrelated issue: explicit null dereference risk
+        String debug = null;
+        if (debug.length() > 0) {          // NP_NULL_ON_SOME_PATH or similar
+            System.out.println(debug);
         }
     }
 }
