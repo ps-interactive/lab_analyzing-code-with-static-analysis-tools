@@ -1,11 +1,11 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Program {
-    public static void main(String[] args) throws SQLException {
+    public static void main(String[] args) throws Exception {
         String user = args.length > 0 ? args[0] : "guest";
 
         String url = System.getenv("DB_URL");
@@ -13,15 +13,13 @@ public class Program {
         String dbPass = System.getenv("DB_PASS");
 
         try (Connection conn = DriverManager.getConnection(url, dbUser, dbPass);
-             PreparedStatement ps = conn.prepareStatement(
-                     "SELECT * FROM users WHERE name = ?")) {
+            Statement st = conn.createStatement()) {
 
-            ps.setString(1, user);
-
-            try (ResultSet rs = ps.executeQuery()) {
+            String sql = "SELECT * FROM users WHERE name = '" + user + "'";
+            try (ResultSet rs = st.executeQuery(sql)) {
                 while (rs.next()) {
                     String role = rs.getString("role");
-                    if ("admin".equals(role)) {
+                    if (role == "admin") {
                         System.out.println("Admin: " + rs.getString("name"));
                     }
                 }
