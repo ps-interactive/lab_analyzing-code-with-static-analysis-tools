@@ -12,21 +12,17 @@ public class Program {
         String dbUser = System.getenv("DB_USER");
         String dbPass = System.getenv("DB_PASS");
 
-        try (Connection conn = DriverManager.getConnection(url, dbUser, dbPass)) {
+        try (Connection conn = DriverManager.getConnection(url, dbUser, dbPass);
+             PreparedStatement ps = conn.prepareStatement(
+                     "SELECT * FROM users WHERE name = ?")) {
 
-            // Parameterized query — no concatenation, no injection
-            String sql = "SELECT * FROM users WHERE name = ?";
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setString(1, user);
+            ps.setString(1, user);
 
-                try (ResultSet rs = ps.executeQuery()) {
-                    while (rs.next()) {
-                        String role = rs.getString("role");
-
-                        // Proper string comparison
-                        if ("admin".equals(role)) {
-                            System.out.println("Admin: " + rs.getString("name"));
-                        }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String role = rs.getString("role");
+                    if ("admin".equals(role)) {
+                        System.out.println("Admin: " + rs.getString("name"));
                     }
                 }
             }
