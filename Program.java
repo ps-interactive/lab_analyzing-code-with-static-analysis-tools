@@ -1,4 +1,3 @@
-import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -13,9 +12,8 @@ public class Program {
         String dbUser = System.getenv("DB_USER");
         String dbPass = System.getenv("DB_PASS");
 
-        // Weak hash — FindSecBugs flags this as WEAK_MESSAGE_DIGEST_MD5
-        MessageDigest md = MessageDigest.getInstance("MD5");
-        md.update("sensitive".getBytes());
+        // Command injection — FindSecBugs flags this
+        Runtime.getRuntime().exec("echo " + user);
 
         try (Connection conn = DriverManager.getConnection(url, dbUser, dbPass);
              Statement st = conn.createStatement()) {
