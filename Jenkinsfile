@@ -14,10 +14,12 @@ pipeline {
 
                 sh '''
                     spotbugs -textui \
-                      -pluginList /opt/spotbugs-4.8.6/plugin/findsecbugs-plugin-1.14.0.jar \
-                      -xml:withMessages \
-                      -output spotbugs.xml \
-                      . || true
+                    -pluginList /opt/spotbugs-4.8.6/plugin/findsecbugs-plugin-1.14.0.jar \
+                    -effort:max \
+                    -low \
+                    -xml:withMessages \
+                    -output spotbugs.xml \
+                    . || true
                     cat spotbugs.xml || true
                 '''
 
