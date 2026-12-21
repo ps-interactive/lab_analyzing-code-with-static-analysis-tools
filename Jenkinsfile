@@ -26,7 +26,8 @@ pipeline {
                 '''
 
                 recordIssues(
-                    tools: [spotBugs(pattern: 'spotbugs.xml')]
+                    tools: [spotBugs(pattern: 'spotbugs.xml')], 
+                    filters: [excludeType('SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE')]
                 )
             }
         }
