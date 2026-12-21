@@ -8,6 +8,9 @@ public class Program {
     public static void main(String[] args) throws Exception {
         String user = args.length > 0 ? args[0] : "guest";
 
+        int x = 1;
+        x = 2;
+    
         String url = System.getenv("DB_URL");
         String dbUser = System.getenv("DB_USER");
         String dbPass = System.getenv("DB_PASS");
