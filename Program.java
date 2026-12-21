@@ -19,7 +19,7 @@ public class Program {
             try (ResultSet rs = st.executeQuery(sql)) {
                 while (rs.next()) {
                     String role = rs.getString("role");
-                    if (role == "admin") {
+                    if (role.equals("admin")) {
                         System.out.println("Admin: " + rs.getString("name"));
                     }
                 }
